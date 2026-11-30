@@ -35,8 +35,8 @@ color_beep_frequencies = {
     Color.BLUE: 400,    #blue = 400 Hz
     Color.GREEN: 600,   #green = 600 Hz
     Color.RED: 1000,    #red = 1000 Hz
-    Color.YELLOW: 700
-    #Color.DARK_BLUE: 300
+    Color.YELLOW: 700,  #yellow = 700 Hz
+    Color.BLACK: 300    #black = 300 Hz
 }
 
 try:
@@ -54,7 +54,7 @@ try:
                         wait(100)
                         robot.drive(100, 0)
                         wait(1000)
-                        while gyro_sensor.angle() > -70:
+                        while gyro_sensor.angle() > -80:
                             robot.drive(0,-50)# -(50/(gyro_sensor.angle() + 1)))
                             #wait(10)
                         #gyro_sensor.reset_angle(0)
@@ -67,7 +67,7 @@ try:
                         wait(100)
                         robot.drive(100, 0)
                         wait(1000)
-                        while gyro_sensor.angle() < 110:
+                        while gyro_sensor.angle() < 85:
                             robot.drive(0,50)# + (50/(gyro_sensor.angle() + 1)))
                             #wait(10)
                         #gyro_sensor.reset_angle(0)
@@ -82,24 +82,41 @@ try:
                 robot.stop()
                 if color == Color.RED:
                     wait(1000)
-                elif color == Color.BLUE:
-                    ev3.speaker.beep(670, 50)
+                elif color == Color.BLUE or color == Color.BLACK:
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
                     wait(500)
-                    ev3.speaker.beep(670, 50)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
+                    auto_mode = False
+                    robot.stop()
+                    robot.drive(1,1)
+                    robot.stop()
                 elif color == Color.GREEN:
-                    ev3.speaker.beep(890, 50)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
                     wait(500)
-                    ev3.speaker.beep(890, 50)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
                     wait(500)
-                    ev3.speaker.beep(890, 50)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
+                elif color == Color.YELLOW:
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
+                    wait(500)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
+                    wait(500)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
+                    wait(500)
+                    ev3.speaker.beep(color_beep_frequencies[color], 50)
+                    auto_mode = False
+                    robot.stop()
+                    robot.drive(1,1)
+                    robot.stop()
                 last_auto_color = color
+
             elif color not in color_beep_frequencies:
                 last_auto_color = None
             
             if distance_sensor.distance() > 450:
                 wait(3000)
                 gyro_sensor.reset_angle(0)
-                while gyro_sensor.angle() > -70:
+                while gyro_sensor.angle() > -80:
                     robot.drive(0, -50)# - (50/(gyro_sensor.angle() + 1)))
                     #wait(10)
                 #gyro_sensor.reset_angle(0)
@@ -140,13 +157,8 @@ try:
                 gyro_sensor.reset_angle(0)
                 auto_mode = not auto_mode
                 robot.stop()
-            #elif key == "l":
-            #    for i in range(distance_sensor.distance()/100):
-            #        ev3.speaker.beep(999)
-            #    robot.drive(0,100)
-                #robot.turn(90)
-            #    wait(1720)
-            #    robot.stop()
+            elif key == "l":
+                has_wheelchair = not has_wheelchair
 
         elif action == "u": #key release
             if key in ("w", "a", "s", "d"):
