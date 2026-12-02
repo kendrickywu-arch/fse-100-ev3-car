@@ -21,7 +21,7 @@ def control_ev3(ev3_ip, ev3_port):
                 command = f"{key.char}d".encode() #"d" for key down
                 client_socket.send(command)
         except AttributeError:
-            pass # ignore other keys
+            pass #ignore other keys
     def on_release(key):
         try:
             if key.char in ("w", "a", "s", "d", "f", "g", "c", "p", "l"):

@@ -17,7 +17,6 @@ touch_sensor = TouchSensor(Port.S3)
 color_sensor = ColorSensor(Port.S1)
 distance_sensor = UltrasonicSensor(Port.S2)
 gyro_sensor = GyroSensor(Port.S4)
-color_sensing_mode = False
 auto_mode = False
 touch_handled = False
 last_auto_color = None
@@ -48,32 +47,23 @@ try:
                 if not touch_handled:
                     robot.stop()
                     if distance_sensor.distance() >= 450:
-                        #robot.turn(-100)
-                        #robot.drive(0,-100)
                         gyro_sensor.reset_angle(0)
                         wait(100)
                         robot.drive(100, 0)
                         wait(1000)
                         while gyro_sensor.angle() > -80:
-                            robot.drive(0,-50)# -(50/(gyro_sensor.angle() + 1)))
-                            #wait(10)
-                        #gyro_sensor.reset_angle(0)
+                            robot.drive(0,-50)
                         robot.drive(100, 0)
                         wait(3000)
                     else:
-                        #robot.turn(100)
-                        #robot.drive(0,100)
                         gyro_sensor.reset_angle(0)
                         wait(100)
                         robot.drive(100, 0)
                         wait(1000)
                         while gyro_sensor.angle() < 85:
-                            robot.drive(0,50)# + (50/(gyro_sensor.angle() + 1)))
-                            #wait(10)
-                        #gyro_sensor.reset_angle(0)
+                            robot.drive(0,50)
 
                     robot.stop()
-                    #wait(200)
                     touch_handled = True
             else:
                 touch_handled = False
@@ -117,9 +107,7 @@ try:
                 wait(3000)
                 gyro_sensor.reset_angle(0)
                 while gyro_sensor.angle() > -80:
-                    robot.drive(0, -50)# - (50/(gyro_sensor.angle() + 1)))
-                    #wait(10)
-                #gyro_sensor.reset_angle(0)
+                    robot.drive(0, -50)
                 robot.drive(-100, 0)
                 wait(3000)
 
@@ -151,8 +139,6 @@ try:
                 weapon.run(100) #forklift up
             elif key == "g":
                 weapon.run(-100) #forklift down
-            elif key == "c":
-                color_sensing_mode = not color_sensing_mode
             elif key == "p":
                 gyro_sensor.reset_angle(0)
                 auto_mode = not auto_mode
@@ -164,12 +150,7 @@ try:
             if key in ("w", "a", "s", "d"):
                 robot.stop() # stop the wheel motors on key release
             elif key in ("f", "g"):
-                weapon.stop() #stop the forklift motor on key release
-            #elif key == "c":
-                #color_sensing_mode = False
-            #elif key == "p":
-            #    auto_mode = False
-            
+                weapon.stop() #stop the forklift motor on key release        
 
 finally:
     robot.stop()
